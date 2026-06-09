@@ -105,7 +105,7 @@ class Transaction extends DataObject implements TransactionInterface
      *
      * @return mixed[]
      */
-    public function getTokenFormData(AddressInterface $address = null)
+    public function getTokenFormData(?AddressInterface $address = null)
     {
         $tokenFormData = array_intersect_key($this->data, $this->createTokenFields);
         if ($address) {

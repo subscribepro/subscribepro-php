@@ -12,7 +12,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\Subscription\SubscriptionInterface
  *
- * @method \SubscribePro\Service\Subscription\SubscriptionInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Subscription\SubscriptionInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Subscription\SubscriptionInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Subscription\SubscriptionFactory $dataFactory
@@ -47,7 +47,7 @@ class SubscriptionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function saveSubscription(SubscriptionInterface $subscription, array $metadata = null)
+    public function saveSubscription(SubscriptionInterface $subscription, ?array $metadata = null)
     {
         $url = $subscription->isNew() ? '/services/v2/subscription.json' : "/services/v2/subscriptions/{$subscription->getId()}.json";
         $formData = $subscription->getFormData();

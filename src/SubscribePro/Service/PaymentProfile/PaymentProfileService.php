@@ -14,7 +14,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\PaymentProfile\PaymentProfileInterface
  *
- * @method \SubscribePro\Service\PaymentProfile\PaymentProfileInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\PaymentProfile\PaymentProfileInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\PaymentProfile\PaymentProfileInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\PaymentProfile\PaymentProfileFactory $dataFactory

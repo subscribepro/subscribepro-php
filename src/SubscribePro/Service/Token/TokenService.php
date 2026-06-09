@@ -12,7 +12,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\Token\TokenInterface
  *
- * @method \SubscribePro\Service\Token\TokenInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Token\TokenInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Token\TokenInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Token\TokenFactory $dataFactory

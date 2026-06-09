@@ -103,7 +103,7 @@ interface TransactionInterface extends DataInterface
      *
      * @return mixed[]
      */
-    public function getTokenFormData(AddressInterface $address = null);
+    public function getTokenFormData(?AddressInterface $address = null);
 
     /**
      * @return bool
