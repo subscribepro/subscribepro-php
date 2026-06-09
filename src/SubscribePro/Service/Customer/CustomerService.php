@@ -13,7 +13,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\Customer\CustomerInterface
  *
- * @method \SubscribePro\Service\Customer\CustomerInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Customer\CustomerInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Customer\CustomerInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Customer\CustomerFactory $dataFactory

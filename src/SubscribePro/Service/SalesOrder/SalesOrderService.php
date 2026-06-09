@@ -12,7 +12,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\SalesOrder\SalesOrderInterface
  *
- * @method \SubscribePro\Service\SalesOrder\SalesOrderInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\SalesOrder\SalesOrderInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\SalesOrder\SalesOrderInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\SalesOrder\SubscriptionFactory $dataFactory

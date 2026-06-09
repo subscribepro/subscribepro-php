@@ -12,7 +12,7 @@ use SubscribePro\Service\AbstractService;
  *
  *   @see \SubscribePro\Service\Product\ProductInterface
  *
- * @method \SubscribePro\Service\Product\ProductInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Product\ProductInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Product\ProductInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Product\ProductFactory $dataFactory

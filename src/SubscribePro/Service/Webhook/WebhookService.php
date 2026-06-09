@@ -21,7 +21,7 @@ use SubscribePro\Service\AbstractService;
  *   Default value is \SubscribePro\Service\Webhook\Event\Destination\Endpoint
  *   @see \SubscribePro\Service\Webhook\Event\Destination\EndpointInterface
  *
- * @method \SubscribePro\Service\Webhook\EventInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Webhook\EventInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Webhook\EventInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Webhook\EventFactory $dataFactory

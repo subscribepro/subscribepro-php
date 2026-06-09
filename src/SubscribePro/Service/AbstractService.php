@@ -45,7 +45,7 @@ abstract class AbstractService
      *
      * @return \SubscribePro\Service\DataInterface
      */
-    protected function retrieveItem($response, $entityName, DataInterface $item = null)
+    protected function retrieveItem($response, $entityName, ?DataInterface $item = null)
     {
         $itemData = !empty($response[$entityName]) ? $response[$entityName] : [];
         $item = $item ? $item->importData($itemData) : $this->dataFactory->create($itemData);

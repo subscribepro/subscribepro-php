@@ -14,7 +14,7 @@ use SubscribePro\Service\Address\AddressInterface;
  *
  *   @see \SubscribePro\Service\Transaction\TransactionInterface
  *
- * @method \SubscribePro\Service\Transaction\TransactionInterface   retrieveItem($response, $entityName, \SubscribePro\Service\DataInterface $item = null)
+ * @method \SubscribePro\Service\Transaction\TransactionInterface   retrieveItem($response, $entityName, ?\SubscribePro\Service\DataInterface $item = null)
  * @method \SubscribePro\Service\Transaction\TransactionInterface[] retrieveItems($response, $entitiesName)
  *
  * @property \SubscribePro\Service\Transaction\TransactionFactory $dataFactory
@@ -90,7 +90,7 @@ class TransactionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function verifyAndStoreToken($token, TransactionInterface $transaction, AddressInterface $address = null)
+    public function verifyAndStoreToken($token, TransactionInterface $transaction, ?AddressInterface $address = null)
     {
         if (!$transaction->isTokenDataValid()) {
             throw new EntityInvalidDataException('Not all required Transaction fields are set');
@@ -175,7 +175,7 @@ class TransactionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function authorizeByToken($token, TransactionInterface $transaction, AddressInterface $address = null, $metadata = null)
+    public function authorizeByToken($token, TransactionInterface $transaction, ?AddressInterface $address = null, $metadata = null)
     {
         if (!$transaction->isTokenDataValid()) {
             throw new EntityInvalidDataException('Not all required Transaction fields are set.');
@@ -205,7 +205,7 @@ class TransactionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function purchaseByToken($token, TransactionInterface $transaction, AddressInterface $address = null, $metadata = null)
+    public function purchaseByToken($token, TransactionInterface $transaction, ?AddressInterface $address = null, $metadata = null)
     {
         if (!$transaction->isTokenDataValid()) {
             throw new EntityInvalidDataException('Not all required Transaction fields are set.');
@@ -234,7 +234,7 @@ class TransactionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function capture($transactionId, TransactionInterface $transaction = null, $metadata = null)
+    public function capture($transactionId, ?TransactionInterface $transaction = null, $metadata = null)
     {
         if ($transaction && !$transaction->isServiceDataValid()) {
             throw new EntityInvalidDataException('Currency code not specified for given amount.');
@@ -259,7 +259,7 @@ class TransactionService extends AbstractService
      * @throws \SubscribePro\Exception\EntityInvalidDataException
      * @throws \SubscribePro\Exception\HttpException
      */
-    public function credit($transactionId, TransactionInterface $transaction = null, $metadata = null)
+    public function credit($transactionId, ?TransactionInterface $transaction = null, $metadata = null)
     {
         if ($transaction && !$transaction->isServiceDataValid()) {
             throw new EntityInvalidDataException('Currency code not specified for given amount.');
