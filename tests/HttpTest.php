@@ -9,6 +9,7 @@ use Monolog\Formatter\LineFormatter;
 use Monolog\Handler\RotatingFileHandler;
 use Monolog\Logger;
 use Psr\Log\LogLevel;
+use SubscribePro\App;
 use SubscribePro\Http;
 
 class HttpTest extends \PHPUnit_Framework_TestCase
@@ -106,6 +107,52 @@ class HttpTest extends \PHPUnit_Framework_TestCase
                 },
             ],
         ];
+    }
+
+    /**
+     * When no connect timeout is configured (default 0), the Guzzle client must not
+     * receive a CONNECT_TIMEOUT option, preserving prior behavior for existing consumers.
+     */
+    public function testCreateClientOmitsConnectTimeoutByDefault()
+    {
+        $client = $this->buildClientViaHttp(30);
+
+        $this->assertNull($client->getConfig(RequestOptions::CONNECT_TIMEOUT));
+        $this->assertEquals(30, $client->getConfig(RequestOptions::TIMEOUT));
+    }
+
+    /**
+     * When a connect timeout is configured (> 0), it must be passed to the Guzzle client
+     * as RequestOptions::CONNECT_TIMEOUT alongside the total request timeout.
+     */
+    public function testCreateClientSetsConnectTimeoutWhenConfigured()
+    {
+        $client = $this->buildClientViaHttp(5, 2);
+
+        $this->assertEquals(2, $client->getConfig(RequestOptions::CONNECT_TIMEOUT));
+        $this->assertEquals(5, $client->getConfig(RequestOptions::TIMEOUT));
+    }
+
+    /**
+     * Build a real Guzzle client through Http::createClient() using reflection,
+     * so we assert the actual options Http passes to Guzzle.
+     *
+     * @param int|float      $requestTimeout
+     * @param int|float|null $connectTimeout
+     *
+     * @return \GuzzleHttp\Client
+     */
+    private function buildClientViaHttp($requestTimeout, $connectTimeout = null)
+    {
+        $app = new App('client-id', 'client-secret');
+        $http = null === $connectTimeout
+            ? new Http($app, $requestTimeout)
+            : new Http($app, $requestTimeout, null, $connectTimeout);
+
+        $method = new \ReflectionMethod(Http::class, 'createClient');
+        $method->setAccessible(true);
+
+        return $method->invoke($http);
     }
 
     public function testAddLogger()

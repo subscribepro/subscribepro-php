@@ -81,8 +81,19 @@ class Sdk
      *   default value  @see \SubscribePro\Http::DEFAULT_LOG_LINE_FORMAT
      * - logging_message_format
      *   default value @see \SubscribePro\Http::DEFAULT_LOG_MESSAGE_FORMAT
+     * - api_request_timeout
+     *   Total Guzzle request timeout in seconds. default value 30
+     * - connect_timeout
+     *   Guzzle connect timeout in seconds, applied as RequestOptions::CONNECT_TIMEOUT.
+     *   default value 0 (disabled — no separate connect timeout, preserving prior behavior)
      * - <service_name>
      *   Config options for specified service
+     *
+     * Note on timeouts: a Guzzle request/connect timeout raises a
+     * \GuzzleHttp\Exception\ConnectException / RequestException, which is NOT
+     * response-based and is therefore NOT represented by \SubscribePro\Exception\HttpException
+     * (which requires a ResponseInterface). Consumers that must handle timeouts should
+     * catch the Guzzle transfer exceptions (or \RuntimeException) in addition to HttpException.
      *
      * @param array $config
      *
@@ -100,6 +111,7 @@ class Sdk
             'logging_line_format' => null,
             'logging_message_format' => null,
             'api_request_timeout' => 30,
+            'connect_timeout' => 0,
         ], $config);
 
         if (!$config['client_id']) {
@@ -113,8 +125,9 @@ class Sdk
         unset($config['client_id']);
         unset($config['client_secret']);
 
-        $this->http = new Http($app, $config['api_request_timeout'], $config['base_url']);
+        $this->http = new Http($app, $config['api_request_timeout'], $config['base_url'], $config['connect_timeout']);
         unset($config['base_url']);
+        unset($config['connect_timeout']);
 
         if ($config['logging_enable']) {
             $this->http->addDefaultLogger(
