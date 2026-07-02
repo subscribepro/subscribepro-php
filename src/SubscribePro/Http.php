@@ -63,19 +63,25 @@ class Http
     /** @var int */
     protected $requestTimeout;
 
+    /** @var int|float */
+    protected $connectTimeout;
+
     /**
      * Http constructor.
      *
      * @param $app
      * @param $requestTimeout
      * @param string|null $baseUrl
+     * @param int|float $connectTimeout Guzzle connect timeout in seconds. 0 (default) disables the
+     *                                  connect timeout, preserving prior behavior.
      */
-    public function __construct($app, $requestTimeout, $baseUrl = null)
+    public function __construct($app, $requestTimeout, $baseUrl = null, $connectTimeout = 0)
     {
         $this->app = $app;
         $this->baseUrl = $baseUrl ?: self::API_BASE_URL;
         $this->handlerStack = $this->createHandlerStack();
         $this->requestTimeout = $requestTimeout;
+        $this->connectTimeout = $connectTimeout;
     }
 
     /**
@@ -85,7 +91,7 @@ class Http
      */
     protected function createClient()
     {
-        return new Client([
+        $config = [
             'base_uri' => $this->baseUrl,
             'handler' => $this->handlerStack,
             RequestOptions::HTTP_ERRORS => false,
@@ -94,7 +100,15 @@ class Http
             RequestOptions::HEADERS => [
                 'User-Agent' => self::USER_AGENT,
             ]
-        ]);
+        ];
+
+        // Only set a connect timeout when one is configured (> 0); 0 keeps Guzzle's
+        // default of no connect timeout, preserving prior behavior for existing consumers.
+        if ($this->connectTimeout > 0) {
+            $config[RequestOptions::CONNECT_TIMEOUT] = $this->connectTimeout;
+        }
+
+        return new Client($config);
     }
 
     /**
